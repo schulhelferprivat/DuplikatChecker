@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; child-src 'self'; frame-src 'self'; media-src 'self' blob:; manifest-src 'self'; form-action 'self'">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef4f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b141d">
+  <meta name="description" content="Findet mögliche Duplikate in ZIP-Abgaben, vollständig lokal im Browser.">
+  <meta name="color-scheme" content="light dark">
+  <title>DuplikatCheck</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link rel="stylesheet" href="./src/app.css">
+</head>
+
+<body>
+  <main class="main" aria-live="polite">
+    <div class="title-row">
+      <h1 class="app-title">DuplikatCheck</h1>
+      <span id="appVersion" class="app-version" aria-live="off" hidden></span>
+    </div>
+
+    <section class="rule-panel" aria-labelledby="duplicateRulesTitle">
+      <h2 id="duplicateRulesTitle" class="rule-title">Als Duplikat gilt</h2>
+      <div class="rule-toggle-list" role="group" aria-labelledby="duplicateRulesTitle">
+        <button class="rule-toggle active" type="button" data-duplicate-rule="name" aria-pressed="true">
+          <span class="rule-checkbox" aria-hidden="true"></span>
+          <span>Gleicher Name</span>
+        </button>
+        <button class="rule-toggle active" type="button" data-duplicate-rule="size" aria-pressed="true">
+          <span class="rule-checkbox" aria-hidden="true"></span>
+          <span>Gleiche Größe</span>
+        </button>
+        <button class="rule-toggle active" type="button" data-duplicate-rule="visual" aria-pressed="true">
+          <span class="rule-checkbox" aria-hidden="true"></span>
+          <span>Ähnlicher Bildinhalt</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="upload-panel" aria-label="Abgaben auswählen">
+      <div id="zipDropZone" class="drop" tabindex="0" role="button" aria-label="ZIP-Datei auswählen" aria-describedby="uploadHelp">
+        <input id="zipInput" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+        <svg class="drop-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+        </svg>
+        <div id="dropHint" class="drop-hint">
+          <strong>ZIP-Datei hier ablegen</strong>
+          <div>oder klicken zum Auswählen</div>
+        </div>
+        <div id="fileSummary" class="drop-summary hidden"></div>
+      </div>
+      <p id="uploadHelp" class="upload-help">IServ-Aufgabenmodul → „Abgaben für die Aufgabe anzeigen” → Haken für alle Abgaben ganz oben links setzen → Herunterladen</p>
+    </section>
+
+    <div id="analysisProgress" class="analysis-progress" aria-live="off" hidden>
+      <label id="analysisProgressLabel" for="analysisProgressBar">Bilder werden verglichen …</label>
+      <progress id="analysisProgressBar" max="100" value="0"></progress>
+    </div>
+
+    <section id="resultPanel" class="result-panel" aria-live="polite" hidden></section>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/pwa.js"></script>
+</body>
+
+</html>
