@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#0f172a"/>
   <g stroke-linejoin="round" stroke-linecap="round">
-    <path d="M92 84h132l60 60v196a20 20 0 0 1-20 20H92a20 20 0 0 1-20-20V104a20 20 0 0 1 20-20z" fill="#0e7490"/>
-    <path d="M178 142h132l60 60v196a20 20 0 0 1-20 20H178a20 20 0 0 1-20-20V162a20 20 0 0 1 20-20z" fill="#f8fafc" stroke="#0f172a" stroke-width="14"/>
-    <path d="M307 149v40a16 16 0 0 0 16 16h40z" fill="#94a3b8"/>
-    <path d="M196 214h78M196 254h60M196 294h52" fill="none" stroke="#94a3b8" stroke-width="16"/>
-    <path d="M384 384l62 62" fill="none" stroke="#0f172a" stroke-width="68"/>
-    <circle cx="326" cy="326" r="96" fill="#0f172a"/>
-    <path d="M384 384l62 62" fill="none" stroke="#22d3ee" stroke-width="40"/>
-    <circle cx="326" cy="326" r="70" fill="#cffafe" stroke="#22d3ee" stroke-width="26"/>
-    <path d="M290 312h72M290 342h72" fill="none" stroke="#0e7490" stroke-width="16"/>
+    <path d="M36 16h168l76 76v288a20 20 0 0 1-20 20H36a20 20 0 0 1-20-20V36a20 20 0 0 1 20-20z" fill="#0e7490"/>
+    <path d="M148 96h168l76 76v288a20 20 0 0 1-20 20H148a20 20 0 0 1-20-20V116a20 20 0 0 1 20-20z" fill="#f8fafc" stroke="#0f172a" stroke-width="14"/>
+    <path d="M313 103v56a16 16 0 0 0 16 16h56z" fill="#94a3b8"/>
+    <path d="M172 180h100M172 232h76M172 284h40" fill="none" stroke="#94a3b8" stroke-width="20"/>
+    <path d="M410 410l50 50" fill="none" stroke="#0f172a" stroke-width="72"/>
+    <circle cx="340" cy="340" r="116" fill="#0f172a"/>
+    <path d="M410 410l50 50" fill="none" stroke="#22d3ee" stroke-width="44"/>
+    <circle cx="340" cy="340" r="88" fill="#cffafe" stroke="#22d3ee" stroke-width="28"/>
+    <path d="M298 344l30 30 54-62" fill="none" stroke="#0e7490" stroke-width="28"/>
   </g>
 </svg>
